@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Салон красоты — запись онлайн за 2 минуты. Ногти, косметология, ресницы.">
+  <title>Beauty Studio — Запись онлайн</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <div class="logo">Beauty Studio</div>
+      <nav class="nav">
+        <a href="#services" class="nav__link">Услуги</a>
+        <a href="#prices" class="nav__link">Цены</a>
+        <a href="#faq" class="nav__link">Вопросы</a>
+        <a href="#contacts" class="nav__link">Контакты</a>
+      </nav>
+      <a href="https://t.me/landing_tg_salon1_bot" target="_blank" class="btn btn--outline header__cta">Записаться</a>
+      <button class="burger" id="burger" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#services" class="mobile-nav__link">Услуги</a>
+      <a href="#prices" class="mobile-nav__link">Цены</a>
+      <a href="#faq" class="mobile-nav__link">Вопросы</a>
+      <a href="#contacts" class="mobile-nav__link">Контакты</a>
+      <a href="https://t.me/landing_tg_salon1_bot" target="_blank" class="btn btn--primary mobile-nav__cta">Записаться</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <span class="badge">Запись за 2 минуты</span>
+          <h1 class="hero__title">Красота без&nbsp;очередей и&nbsp;ожидания</h1>
+          <p class="hero__subtitle">Нажмите кнопку — бот запишет вас на удобное время прямо сейчас. Никаких звонков и долгих переписок.</p>
+          <div class="hero__actions">
+            <a href="https://t.me/landing_tg_salon1_bot" target="_blank" class="btn btn--primary btn--large">
+              Записаться в Telegram
+            </a>
+            <a href="#services" class="btn btn--ghost">Посмотреть услуги</a>
+          </div>
+          <div class="hero__stats">
+            <div class="stat">
+              <span class="stat__num">500+</span>
+              <span class="stat__label">довольных клиентов</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num">3 года</span>
+              <span class="stat__label">работаем</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num">24/7</span>
+              <span class="stat__label">запись онлайн</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero__image">
+          <div class="hero__img-wrapper">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80"
+                 alt="Салон красоты"
+                 loading="eager"
+                 width="600" height="500">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+      <div class="container">
+        <h2 class="section-title">Наши услуги</h2>
+        <p class="section-subtitle">Профессиональные мастера с опытом от 3 лет</p>
+        <div class="services__grid" id="prices">
+          <div class="service-card">
+            <div class="service-card__icon">💅</div>
+            <h3 class="service-card__title">Маникюр</h3>
+            <p class="service-card__desc">Классический, аппаратный, европейский. Покрытие гель-лаком, наращивание.</p>
+            <div class="service-card__price">от 1 500 ₽</div>
+            <a href="https://t.me/landing_tg_salon1_bot" target="_blank" class="btn btn--primary btn--small">Записаться</a>
+          </div>
+          <div class="service-card">
+            <div class="service-card__icon">🦶</div>
+            <h3 class="service-card__title">Педикюр</h3>
+            <p class="service-card__desc">Аппаратный, классический, с покрытием. Уход за кутикулой и кожей стоп.</p>
+            <div class="service-card__price">от 2 000 ₽</div>
+            <a href="https://t.me/landing_tg_salon1_bot" target="_blank" class="btn btn--primary btn--small">Записаться</a>
+          </div>
+          <div class="service-card service-card--featured">
+            <span class="service-card__label">Популярно</span>
+            <div class="service-card__icon">✨</div>
+            <h3 class="service-card__title">Наращивание ресниц</h3>
+            <p class="service-card__desc">Классика, 2D, 3D. Натуральные материалы, держатся до 4 недель.</p>
+            <div class="service-card__price">от 2 500 ₽</div>
+            <a href="https://t.me/landing_tg_salon1_bot" target="_blank" class="btn btn--primary btn--small">Записаться</a>
+          </div>
+          <div class="service-card">
+            <div class="service-card__icon">🌿</div>
+            <h3 class="service-card__title">Косметология</h3>
+            <p class="service-card__desc">Чистка лица, пилинг, уходовые процедуры, массаж лица.</p>
+            <div class="service-card__price">от 3 000 ₽</div>
+            <a href="https://t.me/landing_tg_salon1_bot" target="_blank" class="btn btn--primary btn--small">Записаться</a>
+          </div>
+          <div class="service-card">
+            <div class="service-card__icon">🎨</div>
+            <h3 class="service-card__title">Дизайн ногтей</h3>
+            <p class="service-card__desc">Любой дизайн по фото или эскизу. Стразы, фольга, градиент, роспись.</p>
+            <div class="service-card__price">от 500 ₽</div>
+            <a href="https://t.me/landing_tg_salon1_bot" target="_blank" class="btn btn--primary btn--small">Записаться</a>
+          </div>
+          <div class="service-card">
+            <div class="service-card__icon">💆</div>
+            <h3 class="service-card__title">Уход за бровями</h3>
+            <p class="service-card__desc">Коррекция формы, окрашивание, ламинирование бровей и ресниц.</p>
+            <div class="service-card__price">от 800 ₽</div>
+            <a href="https://t.me/landing_tg_salon1_bot" target="_blank" class="btn btn--primary btn--small">Записаться</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how">
+      <div class="container">
+        <h2 class="section-title">Как записаться</h2>
+        <p class="section-subtitle">Три простых шага — и вы в расписании</p>
+        <div class="how__steps">
+          <div class="step">
+            <div class="step__num">1</div>
+            <div class="step__content">
+              <h3 class="step__title">Нажмите «Записаться»</h3>
+              <p class="step__desc">Откроется Telegram-бот. Никаких регистраций — только ваш аккаунт.</p>
+            </div>
+          </div>
+          <div class="step__arrow">→</div>
+          <div class="step">
+            <div class="step__num">2</div>
+            <div class="step__content">
+              <h3 class="step__title">Выберите услугу и время</h3>
+              <p class="step__desc">Бот предложит доступные слоты. Выберите удобный день и время.</p>
+            </div>
+          </div>
+          <div class="step__arrow">→</div>
+          <div class="step">
+            <div class="step__num">3</div>
+            <div class="step__content">
+              <h3 class="step__title">Получите подтверждение</h3>
+              <p class="step__desc">Бот пришлёт подтверждение записи прямо в Telegram. Ждём вас!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <h2 class="section-title">Частые вопросы</h2>
+        <div class="faq__list">
+          <div class="faq__item">
+            <button class="faq__question" aria-expanded="false">
+              Сколько стоят ваши услуги?
+              <span class="faq__icon">+</span>
+            </button>
+            <div class="faq__answer">
+              <p>Маникюр — от 1 500 ₽, педикюр — от 2 000 ₽, наращивание ресниц — от 2 500 ₽, косметология — от 3 000 ₽. Точную стоимость уточняйте у мастера — зависит от сложности работы.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__question" aria-expanded="false">
+              Как отменить или перенести запись?
+              <span class="faq__icon">+</span>
+            </button>
+            <div class="faq__answer">
+              <p>Напишите боту команду /cancel или свяжитесь с нами по телефону. Просим предупреждать не позднее чем за 2 часа до визита.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__question" aria-expanded="false">
+              Где вы находитесь?
+              <span class="faq__icon">+</span>
+            </button>
+            <div class="faq__answer">
+              <p>Адрес: г. Москва, ул. Примерная, д. 10. Точный маршрут бот отправит после записи.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__question" aria-expanded="false">
+              Нужно ли вносить предоплату?
+              <span class="faq__icon">+</span>
+            </button>
+            <div class="faq__answer">
+              <p>Нет. Оплата — только по факту, наличными или картой. Предоплата не требуется.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__question" aria-expanded="false">
+              Как долго длится процедура?
+              <span class="faq__icon">+</span>
+            </button>
+            <div class="faq__answer">
+              <p>Маникюр — 60–90 мин, педикюр — 60–90 мин, наращивание ресниц — 90–120 мин, косметология — 60–90 мин. Точное время скажет мастер при записи.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container cta-section__inner">
+        <h2 class="cta-section__title">Готовы записаться?</h2>
+        <p class="cta-section__subtitle">Свободные окошки исчезают быстро. Бот запишет вас прямо сейчас.</p>
+        <a href="https://t.me/landing_tg_salon1_bot" target="_blank" class="btn btn--white btn--large">
+          Открыть бота в Telegram
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contacts">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="logo logo--light">Beauty Studio</div>
+        <p class="footer__tagline">Красота — это просто</p>
+      </div>
+      <div class="footer__contacts">
+        <h4 class="footer__heading">Контакты</h4>
+        <a href="tel:+79001234567" class="footer__link">+7 (900) 123-45-67</a>
+        <a href="https://t.me/landing_tg_salon1_bot" target="_blank" class="footer__link">Telegram-бот</a>
+        <span class="footer__text">г. Москва, ул. Примерная, д. 10</span>
+      </div>
+      <div class="footer__hours">
+        <h4 class="footer__heading">Режим работы</h4>
+        <span class="footer__text">Пн–Пт: 10:00 – 21:00</span>
+        <span class="footer__text">Сб–Вс: 10:00 – 19:00</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <span>© 2025 Beauty Studio. Все права защищены.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
