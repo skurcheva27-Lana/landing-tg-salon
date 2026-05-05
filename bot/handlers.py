@@ -1,8 +1,10 @@
 import logging
+import os
 from datetime import datetime
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ContextTypes
 from telegram.constants import ParseMode
+import anthropic
 
 from bot.config import (OWNER_CHAT_ID, SALON_NAME, SALON_ADDRESS,
                          SALON_PHONE, SALON_HOURS, SERVICES, WORK_HOURS)
@@ -14,6 +16,25 @@ from bot.database import (get_booked_slots, create_booking,
                            cancel_last_booking, get_client_bookings)
 
 logger = logging.getLogger(__name__)
+
+_ai_client = anthropic.AsyncAnthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+
+def _build_system_prompt() -> str:
+    services_text = "\n".join(
+        f"- {name}: {info['price']}, {info['duration']}"
+        for name, info in SERVICES.items()
+    )
+    return (
+        f"Ты — приветливый помощник салона красоты «{SALON_NAME}» в Telegram.\n"
+        f"Отвечай коротко, по-русски, дружелюбно.\n\n"
+        f"Информация о салоне:\n"
+        f"Адрес: {SALON_ADDRESS}\n"
+        f"Телефон: {SALON_PHONE}\n"
+        f"Режим работы: {SALON_HOURS}\n\n"
+        f"Услуги и цены:\n{services_text}\n\n"
+        f"Если клиент спрашивает о записи — предложи воспользоваться кнопкой «Записаться» в меню.\n"
+        f"Если вопрос не по теме салона — вежливо объясни, что ты помогаешь только с вопросами о салоне."
+    )
 
 MONTHS = ["января","февраля","марта","апреля","мая","июня",
           "июля","августа","сентября","октября","ноября","декабря"]
@@ -46,6 +67,17 @@ async def notify_owner(context: ContextTypes.DEFAULT_TYPE, booking_id: int, d: d
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     context.user_data.clear()
     name = update.effective_user.first_name or "дорогой гость"
+
+    if context.args and context.args[0] == "book":
+        await update.message.reply_text(
+            f"Привет, {name}! 👋\n\n"
+            f"Добро пожаловать в <b>{SALON_NAME}</b>.\n\n"
+            f"✂️ <b>Выберите услугу:</b>",
+            reply_markup=services_keyboard(),
+            parse_mode=ParseMode.HTML,
+        )
+        return CHOOSING_SERVICE
+
     text = (
         f"Привет, {name}! 👋\n\n"
         f"Добро пожаловать в <b>{SALON_NAME}</b>.\n"
@@ -383,9 +415,32 @@ async def cancel_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
 
 
 async def unknown_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
-    await update.message.reply_text(
-        "🤔 Не совсем вас понял.\n\n"
-        "Используйте кнопки меню или введите /start чтобы начать заново.",
-        reply_markup=main_menu_keyboard(),
-    )
+    user_text = update.message.text or ""
+
+    if not user_text.strip():
+        await update.message.reply_text(
+            "Используйте кнопки меню или задайте вопрос текстом.",
+            reply_markup=main_menu_keyboard(),
+        )
+        return MAIN_MENU
+
+    try:
+        response = await _ai_client.messages.create(
+            model="claude-haiku-4-5-20251001",
+            max_tokens=512,
+            system=[
+                {
+                    "type": "text",
+                    "text": _build_system_prompt(),
+                    "cache_control": {"type": "ephemeral"},
+                }
+            ],
+            messages=[{"role": "user", "content": user_text}],
+        )
+        answer = response.content[0].text
+    except Exception as e:
+        logger.error(f"Claude API error: {e}")
+        answer = "Извините, не смогла ответить прямо сейчас. Позвоните нам: " + SALON_PHONE
+
+    await update.message.reply_text(answer, reply_markup=main_menu_keyboard())
     return MAIN_MENU
